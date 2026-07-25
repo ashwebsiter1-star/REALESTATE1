@@ -1,0 +1,67 @@
+.header {
+  margin-bottom: var(--spacing-lg);
+  max-width: 600px;
+}
+
+.headingMask {
+  overflow: hidden;
+  padding-bottom: 8px; /* Room for descenders */
+}
+
+.title {
+  font-size: clamp(2.5rem, 4vw, 3.5rem);
+  line-height: 1.1;
+  margin-bottom: var(--spacing-sm);
+}
+
+.subtitle {
+  font-size: 1.1rem;
+  color: var(--color-text-light);
+  line-height: 1.6;
+}
+
+.carouselContainer {
+  margin: 0 -5%;
+  padding: 0 5%;
+}
+
+@media (min-width: 768px) {
+  .carouselContainer {
+    margin: 0;
+    padding: 0;
+  }
+}
+
+.carousel {
+  display: flex;
+  overflow-x: auto;
+  gap: 24px;
+  padding-bottom: 24px; /* Room for shadow */
+  scroll-snap-type: x mandatory;
+}
+
+@media (min-width: 1024px) {
+  .carousel {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    overflow-x: visible;
+    scroll-snap-type: none;
+  }
+}
+
+.cardWrapper {
+  flex: 0 0 85%;
+  scroll-snap-align: center;
+}
+
+@media (min-width: 768px) {
+  .cardWrapper {
+    flex: 0 0 45%;
+  }
+}
+
+@media (min-width: 1024px) {
+  .cardWrapper {
+    flex: auto;
+  }
+}

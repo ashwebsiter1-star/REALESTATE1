@@ -1,0 +1,14 @@
+.transitionOverlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  background-color: var(--color-bg-primary);
+  z-index: 90;
+  pointer-events: none;
+}
+
+.content {
+  will-change: transform, opacity;
+}

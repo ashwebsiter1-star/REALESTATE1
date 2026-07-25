@@ -1,0 +1,395 @@
+.wrapper {
+  padding-top: 90px;
+  background-color: var(--color-bg-primary);
+  min-height: 100vh;
+}
+
+.hero {
+  position: relative;
+  width: 100%;
+  height: 50vh;
+  overflow: hidden;
+}
+
+@media (min-width: 992px) {
+  .hero {
+    height: 70vh;
+  }
+}
+
+.mainImageWrapper {
+  position: absolute;
+  top: -15%;
+  left: 0;
+  width: 100%;
+  height: 130%;
+}
+
+.mainImage {
+  object-fit: cover;
+  will-change: transform, opacity;
+}
+
+.layout {
+  display: flex;
+  flex-direction: column;
+  gap: 40px;
+  padding-top: 40px;
+  padding-bottom: 120px;
+}
+
+@media (min-width: 992px) {
+  .layout {
+    flex-direction: row;
+    padding-bottom: 80px;
+  }
+}
+
+.mainContent {
+  flex: 1;
+}
+
+.sidebar {
+  display: none;
+}
+
+@media (min-width: 992px) {
+  .sidebar {
+    display: block;
+    width: 350px;
+    flex-shrink: 0;
+  }
+}
+
+.header {
+  margin-bottom: 32px;
+}
+
+.statusBadge {
+  display: inline-block;
+  background: var(--color-dark-green);
+  color: white;
+  padding: 6px 16px;
+  border-radius: 4px;
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 1px;
+  margin-bottom: 16px;
+}
+
+.title {
+  font-size: clamp(2rem, 3.5vw, 3rem);
+  line-height: 1.1;
+  margin-bottom: 12px;
+  color: var(--color-text-main);
+}
+
+.location {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 1.1rem;
+  color: var(--color-text-light);
+  margin-bottom: 24px;
+}
+
+.price {
+  font-size: 2rem;
+  font-weight: 600;
+  color: var(--color-text-main);
+}
+
+.negotiable {
+  font-size: 1rem;
+  font-weight: 400;
+  color: var(--color-text-light);
+}
+
+.divider {
+  height: 1px;
+  background: rgba(0, 0, 0, 0.1);
+  margin: 32px 0;
+}
+
+.section {
+  margin-bottom: 40px;
+}
+
+.sectionTitle {
+  font-size: 1.5rem;
+  margin-bottom: 24px;
+}
+
+.quickFacts {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 20px;
+}
+
+@media (min-width: 768px) {
+  .quickFacts {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+.fact {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.factLabel {
+  font-size: 0.85rem;
+  color: var(--color-text-light);
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.factValue {
+  font-size: 1.1rem;
+  font-weight: 500;
+}
+
+.description {
+  font-size: 1.1rem;
+  line-height: 1.7;
+  color: var(--color-text-light);
+}
+
+.list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 16px;
+}
+
+@media (min-width: 768px) {
+  .list {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+.list li {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 1.05rem;
+}
+
+.listIcon {
+  color: var(--color-accent-gold);
+}
+
+.stickyPanel {
+  position: sticky;
+  top: 120px;
+  background: white;
+  padding: 32px;
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-subtle);
+  border: 1px solid rgba(0, 0, 0, 0.05);
+}
+
+.panelPrice {
+  font-size: 1.8rem;
+  font-weight: 600;
+  margin-bottom: 8px;
+}
+
+.panelText {
+  color: var(--color-text-light);
+  margin-bottom: 24px;
+}
+
+.panelActions {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.btn {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 100%;
+  padding: 14px;
+  border-radius: var(--radius-md);
+  font-weight: 600;
+  font-size: 0.9rem;
+  letter-spacing: 1px;
+  transition: all var(--transition-fast);
+  cursor: pointer;
+  border: none;
+}
+
+.btnPrimary {
+  background: var(--color-dark-green);
+  color: white;
+}
+
+.btnPrimary:hover {
+  background: #143529;
+}
+
+.btnOutline {
+  background: transparent;
+  color: var(--color-dark-green);
+  border: 1px solid var(--color-dark-green);
+}
+
+.btnOutline:hover {
+  background: var(--color-bg-primary);
+}
+
+.btnWhatsapp {
+  background: #25D366;
+  color: white;
+}
+
+.btnWhatsapp:hover {
+  background: #20BA5A;
+}
+
+.mobileStickyBar {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  background: white;
+  padding: 16px;
+  box-shadow: 0 -4px 20px rgba(0, 0, 0, 0.1);
+  display: flex;
+  gap: 12px;
+  z-index: 80;
+}
+
+@media (min-width: 992px) {
+  .mobileStickyBar {
+    display: none;
+  }
+}
+
+.mobileBtn {
+  flex: 1;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 12px;
+  border-radius: var(--radius-sm);
+  font-weight: 600;
+  font-size: 0.85rem;
+  color: var(--color-dark-green);
+  border: 1px solid var(--color-dark-green);
+  text-decoration: none;
+}
+
+.mobileBtnPrimary {
+  background: var(--color-dark-green);
+  color: white;
+  flex: 1.5;
+}
+
+.mobileBtnWhatsapp {
+  background: #25D366;
+  color: white;
+  border-color: #25D366;
+}
+
+/* Modal */
+.modalOverlay {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 5%;
+}
+
+.modalBg {
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.6);
+  backdrop-filter: blur(5px);
+}
+
+.modalContent {
+  position: relative;
+  background: white;
+  width: 100%;
+  max-width: 500px;
+  border-radius: var(--radius-lg);
+  padding: 40px;
+  z-index: 101;
+  box-shadow: 0 20px 40px rgba(0,0,0,0.2);
+}
+
+.modalClose {
+  position: absolute;
+  top: 20px;
+  right: 20px;
+  background: none;
+  border: none;
+  cursor: pointer;
+  color: var(--color-text-light);
+  transition: color 0.2s;
+}
+
+.modalClose:hover {
+  color: var(--color-text-main);
+}
+
+.modalTitle {
+  font-size: 1.5rem;
+  margin-bottom: 8px;
+}
+
+.modalSubtitle {
+  color: var(--color-text-light);
+  margin-bottom: 24px;
+  font-size: 0.9rem;
+}
+
+.modalForm {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.formGroup {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  flex: 1;
+}
+
+.formGroup label {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--color-text-light);
+}
+
+.formGroup input, .formGroup textarea {
+  padding: 12px;
+  border: 1px solid rgba(0, 0, 0, 0.1);
+  border-radius: var(--radius-sm);
+  font-family: inherit;
+  font-size: 1rem;
+}
+
+.formGroup input:focus, .formGroup textarea:focus {
+  outline: none;
+  border-color: var(--color-dark-green);
+}
+
+.formRow {
+  display: flex;
+  gap: 16px;
+}
+
+.w100 {
+  width: 100%;
+  margin-top: 16px;
+}

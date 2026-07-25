@@ -1,0 +1,153 @@
+.sectionTitle {
+  font-size: clamp(2.5rem, 4vw, 3.5rem);
+  line-height: 1.1;
+  margin-bottom: var(--spacing-lg);
+}
+
+.layout {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-md);
+}
+
+@media (min-width: 992px) {
+  .layout {
+    flex-direction: row;
+    gap: var(--spacing-xl);
+  }
+}
+
+.locationsList {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+.locationItem {
+  border-bottom: 1px solid rgba(0, 0, 0, 0.1);
+}
+
+.locationLink {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 32px 0;
+  transition: padding var(--transition-fast);
+}
+
+@media (min-width: 992px) {
+  .locationLink:hover {
+    padding-left: 20px;
+    padding-right: 20px;
+  }
+}
+
+.locationName {
+  font-size: clamp(1.5rem, 2.5vw, 2.5rem);
+  font-weight: 400;
+  margin: 0;
+  color: var(--color-text-light);
+  transition: color var(--transition-fast);
+}
+
+.active .locationName, .locationItem:hover .locationName {
+  color: var(--color-text-main);
+  font-weight: 500;
+}
+
+.locationMeta {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  color: var(--color-text-light);
+  font-size: 0.9rem;
+  font-weight: 600;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  opacity: 0;
+  transform: translateX(-10px);
+  transition: all var(--transition-fast);
+}
+
+.active .locationMeta, .locationItem:hover .locationMeta {
+  opacity: 1;
+  transform: translateX(0);
+}
+
+@media (max-width: 991px) {
+  .locationMeta {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.arrow {
+  color: var(--color-accent-gold);
+}
+
+.mobileImage {
+  display: none; /* Only visible on mobile if active/expanded, but we'll show it block for now */
+  width: 100%;
+  height: 200px;
+  position: relative;
+  border-radius: var(--radius-sm);
+  overflow: hidden;
+  margin-bottom: 24px;
+}
+
+@media (max-width: 991px) {
+  .mobileImage {
+    display: block;
+  }
+}
+
+.imageViewport {
+  display: none;
+}
+
+@media (min-width: 992px) {
+  .imageViewport {
+    display: block;
+    flex: 1;
+    position: relative;
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+    min-height: 500px;
+  }
+}
+
+.desktopImage {
+  object-fit: cover;
+  transition: opacity 0.4s ease;
+}
+
+.imageOverlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, rgba(10, 31, 24, 0.8) 0%, transparent 50%);
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  padding: 40px;
+  color: white;
+}
+
+.overlayName {
+  font-size: 2rem;
+  margin-bottom: 16px;
+}
+
+.overlayBtn {
+  align-self: flex-start;
+  background: white;
+  color: var(--color-dark-green);
+  padding: 10px 20px;
+  border-radius: var(--radius-xl);
+  font-weight: 600;
+  font-size: 0.9rem;
+  transition: transform var(--transition-fast);
+}
+
+.overlayBtn:hover {
+  transform: translateY(-2px);
+}
