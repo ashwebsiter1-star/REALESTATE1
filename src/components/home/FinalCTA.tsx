@@ -12,6 +12,7 @@ import styles from './FinalCTA.module.css';
 export function FinalCTA() {
   const containerRef = useRef<HTMLDivElement>(null);
   const imageRef = useRef<HTMLImageElement>(null);
+  const contentRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     const ctx = gsap.context(() => {
@@ -26,6 +27,26 @@ export function FinalCTA() {
           scrub: true
         }
       });
+
+      // Text reveal animation
+      if (contentRef.current) {
+        const elements = contentRef.current.children;
+        gsap.fromTo(elements, 
+          { y: 50, opacity: 0 },
+          { 
+            y: 0, 
+            opacity: 1, 
+            duration: 1, 
+            stagger: 0.2, 
+            ease: 'power3.out',
+            scrollTrigger: {
+              trigger: containerRef.current,
+              start: 'top center+=100',
+              toggleActions: 'play none none reverse'
+            }
+          }
+        );
+      }
     }, containerRef);
 
     return () => ctx.revert();
@@ -44,7 +65,7 @@ export function FinalCTA() {
         <div className={styles.overlay}></div>
       </div>
       
-      <div className={styles.content}>
+      <div className={styles.content} ref={contentRef}>
         <h2 className={styles.title}>
           LET&apos;S FIND YOUR<br />
           <span className="expressive">NEXT PROPERTY.</span>

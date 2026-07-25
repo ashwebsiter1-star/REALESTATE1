@@ -1,4 +1,4 @@
-@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,600;1,400;1,600&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Open+Sans:ital,wght@0,300..800;1,300..800&family=Oswald:wght@200..700&display=swap');
 
 :root {
   --color-bg-primary: #f7f6f2; /* Warm off-white */
@@ -9,8 +9,8 @@
   --color-text-inverse: #ffffff;
   --color-accent-gold: #c29d59; /* Restrained warm gold */
   
-  --font-primary: 'Outfit', sans-serif;
-  --font-expressive: 'Playfair Display', serif;
+  --font-primary: 'Open Sans', sans-serif;
+  --font-expressive: 'Oswald', sans-serif;
   
   --spacing-xs: 0.5rem;
   --spacing-sm: 1rem;
@@ -48,6 +48,7 @@ body {
 
 /* Global Typography */
 h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-expressive);
   font-weight: 500;
   line-height: 1.2;
   margin-bottom: var(--spacing-sm);
@@ -56,7 +57,6 @@ h1, h2, h3, h4, h5, h6 {
 
 .expressive {
   font-family: var(--font-expressive);
-  font-style: italic;
   font-weight: 400;
   color: var(--color-accent-gold);
 }

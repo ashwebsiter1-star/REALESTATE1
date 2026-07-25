@@ -35,14 +35,7 @@ export function EditorialProcess() {
     if (window.innerWidth < 992) return;
 
     const ctx = gsap.context(() => {
-      // Pin the left side image container
-      ScrollTrigger.create({
-        trigger: containerRef.current,
-        start: 'top top+=90', // Offset for navbar
-        end: 'bottom bottom',
-        pin: leftRef.current,
-        pinSpacing: false,
-      });
+      // Highlight steps as they scroll in
 
       // Highlight steps as they scroll in
       const stepElements = gsap.utils.toArray(`.${styles.step}`) as HTMLElement[];
